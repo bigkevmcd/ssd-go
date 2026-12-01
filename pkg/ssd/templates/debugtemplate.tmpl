@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /> 
+  <title>{{.Name}} — Page-Jones Structure Chart</title> 
+  <style> body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; background: #f8fafc; color: #0f172a; } header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; background: #fff; padding: 16px 24px; border-radius: 10px; border: 1px solid #e2e8f0; margin-bottom: 20px; } h1 { font-size: 1.25rem; margin: 0; } .metrics { display: flex; gap: 12px; } .badge { padding: 6px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; background: #e0f2fe; color: #0369a1; } .badge.warn { background: #fee2e2; color: #b91c1c; } .badge.ok { background: #dcfce7; color: #15803d; } button { cursor: pointer; padding: 8px 14px; border-radius: 6px; border: 1px solid #cbd5e1; background: #fff; font-weight: 600; } .canvas, details { background: #fff; padding: 24px; border-radius: 10px; border: 1px solid #e2e8f0; margin-bottom: 20px; overflow-x: auto; } .canvas { text-align: center; } pre#rawCode { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; }</style> 
+</head> 
+<body> 
+  <header> 
+    <h1>{{.Name}} — Structured Systems Design View</h1> 
+    <div class="metrics"> 
+      <span class="badge">Boss Layers: {{.MiddlewareCount}}</span> 
+      <span class="badge {{if .FanOutOK}}ok{{else}}warn{{end}}">Fan-Out: {{.FanOut}}{{if gt .MaxFanOut 0}} / {{.MaxFanOut}}{{end}}</span> 
+    </div> 
+    <div> 
+      <button onclick="location.reload()">Refresh</button> 
+      <button id="copyBtn" onclick="copyMermaid()">Copy Mermaid</button> 
+    </div> 
+  </header> 
+  <div class="canvas"><pre class="mermaid">{{.MermaidCode}}</pre></div> 
+  <details><summary><strong>View Raw Mermaid Source</strong></summary><pre id="rawCode">{{.MermaidCode}}</pre></details> 
+  <script type="module"> import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs'; mermaid.initialize({ startOnLoad: true, theme: 'default' }); </script>
+  <script> function copyMermaid() { navigator.clipboard.writeText(document.getElementById('rawCode').innerText).then(() => { const btn = document.getElementById('copyBtn'); btn.innerText = 'Copied!'; setTimeout(() => btn.innerText = 'Copy Mermaid', 1500); }); } </script>
+</body>
+</html>
